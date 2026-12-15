@@ -8,109 +8,143 @@ const ROLES = ["Arbitrator", "Mediator", "Conciliator"];
  * Public roster of JustNivaran neutrals.
  *
  * Data source: src/data/neutrals.json
- * Only entries with consent_confirmed === true are ever shown publicly.
- * Unconsented entries (e.g. the layout placeholders) are visible only in
- * local development or when the URL carries ?preview=1, and are always
- * labelled "PREVIEW — not public".
+ * Only entries with consent_confirmed === true are shown publicly.
+ * Unconsented entries are visible only in local development or when the URL carries ?preview=1.
  */
+function getNeutralRoles(n) {
+  if (Array.isArray(n?.roles)) {
+    return n.roles.filter((r) => ROLES.includes(r));
+  }
+  if (n?.role && ROLES.includes(n.role)) {
+    return [n.role];
+  }
+  return [];
+}
+
 function isValidEntry(n) {
   return (
     n &&
     typeof n.name === "string" &&
     n.name.trim() !== "" &&
-    ROLES.includes(n.role)
+    (getNeutralRoles(n).length > 0 || n.role === "Panel Neutral")
   );
 }
 
 function initials(name) {
-  return name
+  const cleaned = String(name || "")
+    .replace(/^(?:Mr\.|Ms\.|Mrs\.|Dr\.|Justice|Shri|Smt\.)\s+/i, "")
     .replace(/[^A-Za-z\s]/g, " ")
     .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join("");
+    .filter(Boolean);
+  if (cleaned.length === 0) return "JN";
+  if (cleaned.length === 1) return cleaned[0][0].toUpperCase();
+  return `${cleaned[0][0]}${cleaned[cleaned.length - 1][0]}`.toUpperCase();
 }
 
-function NeutralCard({ neutral, isPreview }) {
+function NeutralProfileRow({ neutral, isPreview }) {
   const [photoFailed, setPhotoFailed] = useState(false);
-  const showPhoto = neutral.photo && !photoFailed;
+  const showPhoto = Boolean(neutral.photo) && !photoFailed;
+  const roles = getNeutralRoles(neutral);
+  const displayBadges = roles.length > 0 ? roles : ["Panel Neutral"];
 
   return (
     <article
-      style={{
-        background: "#ffffff",
-        border: isPreview ? "1.5px dashed #d19a34" : "1px solid var(--line)",
-        borderRadius: "8px",
-        padding: "22px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "14px",
-        boxShadow: "0 2px 8px rgba(11,27,49,0.04)"
-      }}
+      className="neutral-profile-row"
+      style={isPreview ? { borderLeft: "3px dashed #d19a34", paddingLeft: "16px" } : undefined}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-        {showPhoto ? (
+      {showPhoto ? (
+        <div className="neutral-photo-frame">
           <img
             src={neutral.photo}
             alt={neutral.name}
             loading="lazy"
-            width="64"
-            height="64"
+            width="144"
+            height="164"
             onError={() => setPhotoFailed(true)}
-            style={{ width: "64px", height: "64px", borderRadius: "50%", objectFit: "cover", border: "1px solid var(--line)", flexShrink: 0 }}
           />
-        ) : (
-          <div
-            aria-hidden="true"
-            style={{
-              width: "64px",
-              height: "64px",
-              borderRadius: "50%",
-              background: "var(--ink)",
-              color: "var(--gold)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily: "var(--serif, Georgia, serif)",
-              fontSize: "22px",
-              fontWeight: 600,
-              flexShrink: 0
-            }}
-          >
-            {initials(neutral.name) || "JN"}
-          </div>
-        )}
-        <div style={{ minWidth: 0 }}>
-          <h2 style={{ fontSize: "17px", margin: "0 0 6px", color: "var(--ink)", lineHeight: 1.3 }}>{neutral.name}</h2>
+        </div>
+      ) : (
+        <div className="neutral-monogram-frame" aria-hidden="true">
+          <span style={{ fontSize: "34px", fontWeight: 600, letterSpacing: "0.04em", lineHeight: 1 }}>
+            {initials(neutral.name)}
+          </span>
           <span
             style={{
-              display: "inline-block",
               fontFamily: "var(--mono)",
-              fontSize: "11px",
+              fontSize: "9.5px",
+              letterSpacing: "0.1em",
               textTransform: "uppercase",
-              letterSpacing: "0.05em",
-              padding: "3px 9px",
-              borderRadius: "10px",
-              background: "rgba(209, 154, 52, 0.12)",
-              color: "var(--gold-deep)",
-              fontWeight: 700
+              color: "rgba(255, 255, 255, 0.62)"
             }}
           >
-            {neutral.role}
+            JustNivaran
           </span>
         </div>
-      </div>
-
-      {neutral.profile && (
-        <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.65, color: "#3B4E68" }}>{neutral.profile}</p>
       )}
 
-      {isPreview && (
-        <div style={{ fontFamily: "var(--mono)", fontSize: "11px", color: "#b45309", fontWeight: 700 }}>
-          PREVIEW — consent not confirmed, not shown publicly
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
+          <h2
+            style={{
+              fontFamily: "var(--serif, Georgia, serif)",
+              fontSize: "21px",
+              fontWeight: 700,
+              margin: 0,
+              color: "var(--ink)",
+              lineHeight: 1.25
+            }}
+          >
+            {neutral.name}
+          </h2>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+            {displayBadges.map((badge) => (
+              <span
+                key={badge}
+                style={{
+                  display: "inline-block",
+                  fontFamily: "var(--mono)",
+                  fontSize: "10.5px",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.06em",
+                  padding: "3px 9px",
+                  borderRadius: "4px",
+                  background: "rgba(209, 154, 52, 0.14)",
+                  border: "1px solid rgba(209, 154, 52, 0.35)",
+                  color: "var(--gold-deep)",
+                  fontWeight: 700
+                }}
+              >
+                {badge}
+              </span>
+            ))}
+          </div>
         </div>
-      )}
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "14.5px", lineHeight: 1.65, color: "#2D3F57" }}>
+          {neutral.qualifications && (
+            <p style={{ margin: 0 }}>
+              <strong style={{ color: "var(--ink)", fontWeight: 700 }}>Qualifications : </strong>
+              <span>{neutral.qualifications}</span>
+            </p>
+          )}
+          {neutral.experience && (
+            <p style={{ margin: 0 }}>
+              <strong style={{ color: "var(--ink)", fontWeight: 700 }}>Experience : </strong>
+              <span>{neutral.experience}</span>
+            </p>
+          )}
+          {!neutral.qualifications && !neutral.experience && neutral.profile && (
+            <p style={{ margin: 0 }}>{neutral.profile}</p>
+          )}
+        </div>
+
+        {isPreview && (
+          <div style={{ marginTop: "8px", fontFamily: "var(--mono)", fontSize: "11px", color: "#b45309", fontWeight: 700 }}>
+            PREVIEW — consent not confirmed, not shown publicly
+          </div>
+        )}
+      </div>
     </article>
   );
 }
@@ -124,7 +158,10 @@ export default function OurNeutrals() {
 
   const all = (Array.isArray(neutralsData) ? neutralsData : []).filter(isValidEntry);
   const visible = all.filter((n) => n.consent_confirmed === true || previewMode);
-  const filtered = roleFilter === "All" ? visible : visible.filter((n) => n.role === roleFilter);
+  const filtered =
+    roleFilter === "All"
+      ? visible
+      : visible.filter((n) => getNeutralRoles(n).includes(roleFilter));
 
   return (
     <main className="wrap" style={{ paddingBlock: "48px 90px", maxWidth: "1080px" }}>
@@ -136,7 +173,7 @@ export default function OurNeutrals() {
         Arbitrators, Mediators and Conciliators on the JustNivaran panel. Profiles are published only with each neutral&rsquo;s confirmed consent.
       </p>
 
-      {previewMode && (
+      {previewMode && all.some((n) => n.consent_confirmed !== true) && (
         <div
           role="note"
           style={{
@@ -156,7 +193,10 @@ export default function OurNeutrals() {
       <div role="group" aria-label="Filter neutrals by role" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "28px" }}>
         {["All", ...ROLES].map((r) => {
           const active = roleFilter === r;
-          const count = r === "All" ? visible.length : visible.filter((n) => n.role === r).length;
+          const count =
+            r === "All"
+              ? visible.length
+              : visible.filter((n) => getNeutralRoles(n).includes(r)).length;
           return (
             <button
               key={r}
@@ -166,11 +206,12 @@ export default function OurNeutrals() {
               style={{
                 background: active ? "var(--ink)" : "var(--paper-hi)",
                 color: active ? "#ffffff" : "var(--ink)",
-                border: "1px solid var(--line)",
-                padding: "8px 14px",
+                border: active ? "1px solid var(--ink)" : "1px solid var(--line)",
+                padding: "8px 16px",
                 borderRadius: "4px",
                 fontSize: "13px",
                 fontFamily: "var(--mono)",
+                fontWeight: active ? 600 : 400,
                 cursor: "pointer"
               }}
             >
@@ -181,9 +222,13 @@ export default function OurNeutrals() {
       </div>
 
       {filtered.length > 0 ? (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap: "18px" }}>
+        <div className="neutrals-roster">
           {filtered.map((n, i) => (
-            <NeutralCard key={`${n.name}-${i}`} neutral={n} isPreview={n.consent_confirmed !== true} />
+            <NeutralProfileRow
+              key={n.id || `${n.name}-${i}`}
+              neutral={n}
+              isPreview={n.consent_confirmed !== true}
+            />
           ))}
         </div>
       ) : (

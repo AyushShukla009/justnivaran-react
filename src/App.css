@@ -2432,6 +2432,80 @@ table.print-report-table tfoot {
 /* Related precedents: show source URLs only on the printed brief */
 .print-only-url { display: none; }
 
+/* Our Neutrals institutional directory (horizontal profile rows inspired by ODR rosters) */
+.neutrals-roster {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 32px;
+  box-shadow: 0 2px 14px rgba(11, 27, 49, 0.04);
+}
+
+.neutral-profile-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.neutral-profile-row:last-child {
+  border-bottom: none;
+}
+
+.neutral-photo-frame {
+  width: 144px;
+  height: 164px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  flex-shrink: 0;
+}
+
+.neutral-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.neutral-monogram-frame {
+  width: 144px;
+  height: 164px;
+  border-radius: 6px;
+  background: linear-gradient(155deg, #0b1b31 0%, #152e52 100%);
+  border: 1px solid rgba(209, 154, 52, 0.4);
+  color: var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-family: var(--serif, Georgia, serif);
+}
+
+@media (max-width: 640px) {
+  .neutrals-roster {
+    padding: 4px 18px;
+  }
+
+  .neutral-profile-row {
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px 0;
+  }
+
+  .neutral-photo-frame,
+  .neutral-monogram-frame {
+    width: 124px;
+    height: 140px;
+  }
+}
+
 @media print {
   .print-only-url { display: block !important; }
 

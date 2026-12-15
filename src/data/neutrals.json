@@ -1,23 +1,132 @@
 [
   {
-    "name": "PLACEHOLDER — Sample Arbitrator (not a real person)",
-    "role": "Arbitrator",
-    "profile": "Layout preview only. Replace with a 2–3 line profile approved by the neutral.",
-    "photo": "",
-    "consent_confirmed": false
-  },
-  {
-    "name": "PLACEHOLDER — Sample Mediator (not a real person)",
+    "id": 1,
+    "name": "Vinita Sahay",
     "role": "Mediator",
-    "profile": "Layout preview only. Replace with a 2–3 line profile approved by the neutral.",
-    "photo": "",
-    "consent_confirmed": false
+    "roles": ["Mediator", "Arbitrator", "Conciliator"],
+    "qualifications": "LL.B., M.A. and B.Ed.; International Mediator accredited by CMC, SIMI and IMI; Certified Mediator by the Supreme Court Mediation and Conciliation Project Committee (MCPC) and DDRS, Government of NCT of Delhi. Also holds certifications in Mediation Training (ToT), Commercial Dispute Resolution and POSH Training.",
+    "experience": "Over 25 years of professional experience in litigation, mediation, arbitration, conciliation and legal consultancy. Has successfully mediated over 1,000 disputes and conducted more than 5,000 arbitration proceedings through reputed ADR/ODR institutions. Extensive experience in handling civil, criminal, commercial, matrimonial, consumer and property disputes before District Courts, Tribunals, High Courts, the Supreme Court and arbitral forums. Also experienced in international mediation, online dispute resolution, negotiation and professional training.",
+    "photo": "/neutrals/vinita-sahay.jpg",
+    "consent_confirmed": true
   },
   {
-    "name": "PLACEHOLDER — Sample Conciliator (not a real person)",
-    "role": "Conciliator",
-    "profile": "Layout preview only. Replace with a 2–3 line profile approved by the neutral.",
+    "id": 2,
+    "name": "Satish Chandra",
+    "role": "Arbitrator",
+    "roles": ["Arbitrator"],
+    "qualifications": "LL.M. (Gold Medalist), LL.D. (Chancellor's Medalist in Law) and Diploma in U.N. Studies. Senior Advocate, Supreme Court of India.",
+    "experience": "Eminent legal professional with extensive experience in the judiciary, arbitration, legal consultancy and academics. Served as Judge of the Allahabad High Court (2008–2015), Judicial Member of the Income Tax Appellate Tribunal and President of CESTAT. Has served as an International Judge of the High Court of Zanzibar and Constitutional Advisor to the Government of Zanzibar. Extensive experience as an arbitrator for Central Public Sector Undertakings, Metro, NHAI, NTPC, Power Grid and other institutions, including international arbitration assignments. Has authored 15 books and published 35 research papers/articles on various aspects of law.",
     "photo": "",
-    "consent_confirmed": false
+    "consent_confirmed": true
+  },
+  {
+    "id": 3,
+    "name": "Sanjeevan Ramakrup",
+    "role": "Arbitrator",
+    "roles": ["Arbitrator", "Mediator"],
+    "qualifications": "B.Sc. Engineering (Hons.) in Civil Engineering, MBA, Ph.D. in Construction Technology & Management and Post-Doctoral Fellowship in Advanced Human Resource Management. Fellow of the Institution of Engineers (India), Indian Council of Arbitration and other professional institutions. Registered Valuer under the Wealth Tax Act, 1957 and Companies Act, 2013 (IBBI). Chartered Engineer and Senior Professional Engineer.",
+    "experience": "Over 44 years of professional experience in civil engineering, infrastructure development, asset management, valuation, arbitration and mediation. Formerly served as Superintending Engineer, Kerala Irrigation Department, with extensive experience in the execution of infrastructure projects, including dams, bridges, roads, irrigation works and commercial structures. Has undertaken 18,000+ valuation and assessment assignments, executed 1,000+ civil engineering structures and over 100 contract agreements. Has served as Arbitrator, Mediator and Expert Commissioner, and is empanelled with the Kerala High Court, Indian Council of Arbitration (ICA), Construction Industry Arbitration Council and other leading arbitration institutions. Also empanelled as a Valuer with several nationalised and private sector banks.",
+    "photo": "",
+    "consent_confirmed": true
+  },
+  {
+    "id": 4,
+    "name": "Sandeep Kumar Ghosh",
+    "role": "Arbitrator",
+    "roles": ["Arbitrator"],
+    "qualifications": "MBA in Marketing Management, LL.B. and M.A. in English. Registered Patent Attorney/Agent with the Patent Office, Government of India, and Life Member of the Indian Council of Arbitration.",
+    "experience": "Over 25 years of experience in management education, consultancy, research, strategic marketing, healthcare and hospital management, international trade and arbitration-related matters. Served as Full-time Faculty at the Indian Institute of Social Welfare & Business Management (IISWBM), Kolkata, for 18 years and currently serves as Associate Visiting Faculty. Extensive experience in conducting management development programmes, executive training, research, project evaluation, feasibility studies and international trade consultancy. Has undertaken assignments involving legal and arbitration support in international trade, healthcare projects, CSR impact assessments and public systems management. Has also served as a consultant, researcher, academic mentor and project coordinator for various Government and institutional projects.",
+    "photo": "",
+    "consent_confirmed": true
+  },
+  {
+    "id": 5,
+    "name": "Pankaj Agarwala",
+    "role": "Arbitrator",
+    "roles": ["Arbitrator", "Mediator"],
+    "qualifications": "LL.B. from the University of Delhi, B.Com. and Graduate of NIIT (Software Exports). Trained and accredited Mediator by the Mediation and Conciliation Project Committee (MCPC), Supreme Court of India, and NALSA. Member of the Chartered Institute of Arbitrators (CIArb), London. Registered Insolvency Professional with IBBI and Independent Director registered with IICA.",
+    "experience": "Over 28 years of experience in litigation, arbitration, mediation, dispute resolution and corporate advisory. Founder and Partner of AgnesOne Partners LLP, New Delhi. Former Partner and Head of Gujarat Practice at Shardul Amarchand Mangaldas & Co., with extensive experience in handling domestic and international commercial arbitrations, infrastructure and construction disputes, banking and finance matters, corporate transactions, mergers and acquisitions, and regulatory advisory. Regularly appointed as Sole Arbitrator by the Delhi High Court and Delhi International Arbitration Centre (DIAC), and as Mediator by the Supreme Court Mediation Centre and Supreme Court Legal Services Committee. Empanelled Arbitrator with IIAC, DIAC, ICA and other leading domestic and international arbitration institutions.",
+    "photo": "/neutrals/pankaj-agarwala.jpg",
+    "consent_confirmed": true
+  },
+  {
+    "id": 6,
+    "name": "Kanwar Singh",
+    "role": "Arbitrator",
+    "roles": ["Arbitrator", "Conciliator"],
+    "qualifications": "B.Sc. Engineering (Hons.) in Civil Engineering from NIT Kurukshetra. Extensive technical and professional expertise in civil engineering, hydropower projects, construction contracts, infrastructure development and contractual dispute resolution.",
+    "experience": "Over 40 years of professional experience in the hydropower and infrastructure sectors, including senior leadership positions at NHPC Ltd. and SJVN Ltd., where he served as Executive Director and Director, respectively. Extensive experience in contract management, construction disputes, arbitration, conciliation and dispute adjudication involving major hydropower and infrastructure projects. Has served as Arbitrator, Presiding Arbitrator, Conciliator and Independent Engineer under the Ministry of Power's Dispute Avoidance Mechanism. Has issued 8 arbitral awards as Sole Arbitrator, Co-Arbitrator and Presiding Arbitrator, and has served on several Dispute Adjudication Boards and Expert Committees. Empanelled as Arbitrator/Conciliator with ICA, CIAC, IIAM, IDRC, Thailand Arbitration Institute and various Central Public Sector Undertakings, including NHPC, NTPC, BHEL, POWERGRID and DFCCIL.",
+    "photo": "",
+    "consent_confirmed": true
+  },
+  {
+    "id": 7,
+    "name": "J. Bhattacharya",
+    "role": "Arbitrator",
+    "roles": ["Arbitrator"],
+    "qualifications": "Ph.D. in Civil Engineering, M.Phil., M.Tech. in Civil/Structural Engineering from IIT Madras (First Rank in Structures) and B.E. in Civil Engineering from B.E. College, Calcutta University. Qualified Indian Engineering Services (IES) examination in 1972. Fellow/Member of 17 technical bodies in India and abroad, including the Institution of Engineers (India), Institution of Valuers and Indian Concrete Institute.",
+    "experience": "Extensive professional experience in civil and structural engineering, infrastructure consultancy, arbitration and dispute resolution. Has served as Chief Consultant at Nirman Encon-Projects Pvt. Ltd., Associate Partner at Coratus Law Chambers LLP, CEO of Shyam Consultant & Designer Ltd. and Professor & Advisor at Amity University, Noida. Formerly served in the Integrated Headquarters of the Ministry of Defence (Army) and as Head Engineering at Gherzi Eastern Limited. Specialises in preparation and defence of arbitration claims, structural design, repair, rehabilitation and retrofitting of structures. Appointed as a Dispute Review Board (DRB) Member of NHAI since May 2022. Has published 145 technical papers nationally and internationally and authored a book on Repair, Rehabilitation & Retrofitting of Structures.",
+    "photo": "",
+    "consent_confirmed": true
+  },
+  {
+    "id": 8,
+    "name": "Mr. Gyanendra Swarup Gangwar",
+    "role": "Arbitrator",
+    "roles": ["Arbitrator"],
+    "qualifications": "LL.B. from the University of Delhi, B.Sc. (Agriculture) and Company Secretary (Intermediate) from the Institute of Company Secretaries of India. Member of the Supreme Court Bar Association, Delhi High Court Bar Association and Indian Council of Arbitration.",
+    "experience": "Over 23 years of experience in litigation, arbitration, legal consultancy and dispute resolution. Has practised before the Supreme Court of India, Delhi High Court, various High Courts, District Courts, Debt Recovery Tribunals, Consumer Commissions and Labour Courts. Extensive experience in civil, criminal, commercial and corporate disputes, including arbitration, DRT and SARFAESI matters, recovery suits, property disputes, consumer litigation and proceedings under Section 138 of the Negotiable Instruments Act, 1881. Has also acted as Arbitrator in several matters involving real estate companies and corporate organisations and provided legal advisory and litigation services to various reputed corporate houses, banks and business groups.",
+    "photo": "",
+    "consent_confirmed": true
+  },
+  {
+    "id": 9,
+    "name": "Mr. S. M. Deenadayalan",
+    "role": "Arbitrator",
+    "roles": ["Arbitrator", "Mediator", "Conciliator"],
+    "qualifications": "Advocate enrolled with the Bar Council of Tamil Nadu & Puducherry (Enrolment No. 130/85). Life Member of the Indian Council of Arbitration, Indian Law Institute and Bar Association of India. Member of the Supreme Court Bar Association and International Bar Association (formerly).",
+    "experience": "Over 42 years of professional experience in litigation, arbitration, mediation, conciliation and legal consultancy. Presently serving as Senior Standing Counsel for GST and Customs and Special Public Prosecutor for Customs, Ministry of Finance, Government of India, before the Madras High Court and Central Administrative Tribunal, Chennai Bench. Has served as Central Government Standing Counsel for approximately 12 years before the High Court and 14 years before the CAT. Former Arbitration Counsel for the Government of India, Southern Railways, Nuclear Fuel Complex and Ennore Kamarajar Port Trust. Empanelled Arbitrator with the Indian Council of Arbitration (ICA), Madras High Court and Hyderabad Arbitration Centre, and Mediator with the Tamil Nadu Mediation and Conciliation Centre, High Court of Madras. Specialises in arbitration, civil, criminal, commercial, service and indirect tax laws.",
+    "photo": "",
+    "consent_confirmed": true
+  },
+  {
+    "id": 10,
+    "name": "Mr. Andaluri Srinivasa Sarma",
+    "role": "Panel Neutral",
+    "roles": [],
+    "qualifications": "LL.B. from Andhra University, Visakhapatnam (1994), M.Com. and B.Com. from Andhra University. Enrolled with the Bar Council of the State of Telangana in 1994. Life Member of the Andhra Pradesh High Court Advocates Association and Telangana High Court Advocates Association, and Member of the Supreme Court Bar Association.",
+    "experience": "Over 30 years of professional experience in litigation and legal practice. Practising independently before the Supreme Court of India and the High Courts of Telangana and Andhra Pradesh. Specialises in civil laws, service laws, corporate laws and banking and financial disputes. Has extensive experience representing leading banks, financial institutions and corporate entities, including DBS, HDFC, ICICI Bank, Indian Bank, Axis Finance, Bajaj Finance, LIC Housing Finance and various other housing and non-banking financial institutions in matters across India.",
+    "photo": "",
+    "consent_confirmed": true
+  },
+  {
+    "id": 11,
+    "name": "Mr. Amit Verma",
+    "role": "Arbitrator",
+    "roles": ["Arbitrator"],
+    "qualifications": "LL.B. from Chaudhary Charan Singh University, B.A. (Hons.) in Public Administration from Indira Gandhi National Open University (IGNOU), and Diploma in Computer and Internet Operations. Certified in Arbitration Advocacy by Maadhyam International Council for Conflict Resolution. Member of the Supreme Court Bar Association, Delhi High Court Bar Association and Saket Court Bar Association.",
+    "experience": "Over 18 years of professional experience in litigation, arbitration, commercial dispute resolution, contract advisory and corporate legal matters. Served as Panel Advocate for the Union of India before the Supreme Court of India (2014–2022) and is presently empanelled with the Employees' Provident Fund Organisation (EPFO). Lifetime Arbitrator with the Federation of Indian Chambers of Commerce and Industry (FICCI). Extensive experience in handling domestic and institutional arbitrations, construction and infrastructure disputes, real estate and commercial claims, and proceedings under Sections 9, 11, 34 and 37 of the Arbitration and Conciliation Act, 1996. Specialises in contract drafting, vetting and negotiation, claims management, corporate compliance, legal due diligence and strategic dispute resolution. Has also authored the book Struggle of a First Generation Lawyer.",
+    "photo": "",
+    "consent_confirmed": true
+  },
+  {
+    "id": 12,
+    "name": "Ms. Girija Krishan Varma",
+    "role": "Arbitrator",
+    "roles": ["Arbitrator", "Mediator"],
+    "qualifications": "LL.M. from Cornell University, USA; LL.B. from Campus Law Centre, University of Delhi; B.A. (Hons.) in Psychology from Delhi University; and advanced legal training from Stanford Law School, USA, and the School of Law, London, under the British Council Chevening Scholarship. Internationally certified Mediator by IMI and SIMI. Fellow of the Chartered Institute of Arbitrators (FCIArb), UK, and trained in international arbitration, negotiation, mediation and trial advocacy at Cornell and Stanford Law Schools.",
+    "experience": "Extensive international experience in litigation, arbitration, mediation, commercial and corporate law, intellectual property and cross-border dispute resolution. Has successfully mediated over 300 pre-litigation and post-litigation disputes involving commercial transactions, infrastructure, construction, intellectual property, pharmaceuticals, media and entertainment. Has served as Sole Arbitrator and authored arbitral awards in commercial, telecom, construction, IT, government tender and cross-border disputes. Empanelled with leading international and domestic institutions, including WIPO, SIAC, ICA, FICCI, AIAC (Malaysia), SIMI, IMI, NCDRC and the Supreme Court Mediation Centre. Former Head Legal at Microsoft Corporation India and Legal Counsel to Standard Chartered Bank, HCL-HP, Singer India and Escorts Ltd. Has also served as Consultant to the World Bank and as Independent Director on the boards of several companies. Recognised among India's Top 50 Lawyers by Asia Legal Business/Thomson Reuters and among the Top 15 IP Lawyers in India (2020).",
+    "photo": "/neutrals/girija-krishan-varma.jpg",
+    "consent_confirmed": true
+  },
+  {
+    "id": 13,
+    "name": "Mr. Manoj Kumar Jain",
+    "role": "Mediator",
+    "roles": ["Mediator", "Conciliator", "Arbitrator"],
+    "qualifications": "LL.M. in Corporate Laws from Shobhit University, Meerut; LL.B. and B.Com. from J.V. Jain College, Saharanpur. Professionally trained in mediation and conciliation by the Mediation and Conciliation Project Committee (MCPC), Supreme Court of India, and the Indian Institute of Corporate Affairs (IICA), Ministry of Corporate Affairs. Has completed advanced mediation training and Training of Trainers (ToT) programmes conducted by MCPC.",
+    "experience": "Over 37 years of professional experience in litigation, arbitration, mediation, conciliation, corporate laws and legal advisory. Practising before the Supreme Court of India since 2010 and Founder of M.J. & Company, New Delhi (established in 2002). Has successfully mediated over 1,000 disputes before the Supreme Court and other legal forums. Extensive experience in handling commercial and corporate disputes, banking and financial matters, joint ventures, contractual disputes and cross-border dispute resolution. Empanelled Mediator and Conciliator with the Supreme Court Mediation Centre, Delhi Dispute Resolution Society and Ministry of Corporate Affairs (MCA). Also empanelled Arbitrator with the Indian Council of Arbitration (ICA) and Life Member of the International Centre for Alternative Dispute Resolution (ICADR).",
+    "photo": "",
+    "consent_confirmed": true
   }
 ]
